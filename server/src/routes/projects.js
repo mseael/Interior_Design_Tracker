@@ -145,10 +145,11 @@ projectRouter.get('/', async (req, res) => {
   );
 
   const rooms = await query(
-    `SELECT r.*, rc."FirstName" AS "ContractorFirst", rc."LastName" AS "ContractorLast"
+     `SELECT r.*, rc."FirstName" AS "ContractorFirst", rc."LastName" AS "ContractorLast",
+            rc."Email" AS "ContractorEmail"
      FROM room r
      LEFT JOIN LATERAL (
-       SELECT u."FirstName", u."LastName"
+       SELECT u."FirstName", u."LastName", u."Email"
        FROM roomcontractor x
        JOIN useraccount u ON x."Contractor_ID" = u."Account_ID"
        WHERE x."Room_ID" = r."Room_ID"
