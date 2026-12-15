@@ -36,8 +36,9 @@ router.get('/', async (req, res) => {
     query(
       `SELECT t."Task_ID", t."TaskName", t."PriorityLabel", r."RoomName"
        FROM task t
+       JOIN milestone m ON t."Milestone_ID" = m."Milestone_ID"
        LEFT JOIN room r ON t."Room_ID" = r."Room_ID"
-       JOIN project p ON r."Project_ID" = p."Project_ID"
+       JOIN project p ON m."Project_ID" = p."Project_ID"
        LEFT JOIN client c ON p."Client_ID" = c."Client_ID"
        WHERE t."TaskStatus" <> 'Completed' AND ${accessCondition()}
        ORDER BY CASE WHEN t."PriorityLabel" = 'High' THEN 1
